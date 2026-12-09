@@ -7,13 +7,13 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04 # بيئة عمل مستقرة ومتوافقة مع إصدارات Cordova الحديثة
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -21,13 +21,14 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '20'
 
       - name: Install Cordova & Build APK
         run: |
           npm install -g cordova
-          cordova platform add android@latest
-          cordova build android
+          cordova platform add android@13.0.0
+          cordova clean android
+          cordova build android --verbose
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
