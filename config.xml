@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.domino.scanner100" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>حاسبة الدومينو 100</name>
+    <description>تطبيق حساب نقاط الدومينو السوداء بالكاميرا وتسجيلها باسم الفريق حتى 100 نقطة</description>
+    <author email="dev@domino100.local">Domino100 Dev</author>
+    <content src="index.html" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <platform name="android">
+        <preference name="Orientation" value="portrait" />
+        <preference name="AndroidMinSdkVersion" value="24" />
+        <preference name="AndroidTargetSdkVersion" value="34" />
+        <config-file parent="/manifest" target="AndroidManifest.xml">
+            <uses-permission android:name="android.permission.CAMERA" />
+            <uses-feature android:name="android.hardware.camera" android:required="false" />
+        </config-file>
+    </platform>
+</widget>

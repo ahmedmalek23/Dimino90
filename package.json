@@ -1,0 +1,18 @@
+{
+  "name": "domino-scanner-100",
+  "displayName": "حاسبة الدومينو 100",
+  "version": "1.0.0",
+  "description": "تطبيق كاميرا لحساب نقاط الدومينو السوداء وتسجيلها لفريقين حتى 100 نقطة",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No test specified\" && exit 0"
+  },
+  "keywords": ["domino", "scanner", "cordova", "android"],
+  "license": "MIT",
+  "devDependencies": {
+    "cordova-android": "^13.0.0"
+  },
+  "cordova": {
+    "platforms": ["android"]
+  }
+}

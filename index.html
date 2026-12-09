@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob: mediastream:;" />
+  <title>حاسبة الدومينو بالكاميرا - 100 نقطة</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🎯 حاسبة الترشام (100 نقطة)</h1>
+    <button id="btnResetMatch" class="btn-outline" title="تصفير المباراة">مباراة جديدة</button>
+  </header>
+
+  <!-- لوحة الفريقين -->
+  <section class="scoreboard">
+    <div class="team-card" id="cardTeam1">
+      <input type="text" id="team1Name" class="team-name-input" value="الفريق الأول" maxlength="18" />
+      <div class="team-score" id="team1Score">0</div>
+      <div class="progress-bar"><div class="progress-fill" id="team1Progress" style="width: 0%;"></div></div>
+      <span class="remaining-label" id="team1Remaining">متبقي: 100</span>
+    </div>
+
+    <div class="vs-badge">VS</div>
+
+    <div class="team-card" id="cardTeam2">
+      <input type="text" id="team2Name" class="team-name-input" value="الفريق الثاني" maxlength="18" />
+      <div class="team-score" id="team2Score">0</div>
+      <div class="progress-bar"><div class="progress-fill" id="team2Progress" style="width: 0%;"></div></div>
+      <span class="remaining-label" id="team2Remaining">متبقي: 100</span>
+    </div>
+  </section>
+
+  <!-- قسم الكاميرا والماسح -->
+  <section class="scanner-section">
+    <div class="camera-wrapper" id="cameraWrapper">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlayCanvas"></canvas>
+      <div class="scan-guide">
+        <span>ضع حجارة الدومينو داخل الإطار</span>
+      </div>
+      <div id="cameraPlaceholder" class="camera-placeholder">
+        <p>اضغط على زر تشغيل الكاميرا لبدء حساب النقاط</p>
+      </div>
+    </div>
+
+    <!-- شريط ضبط حساسية الكشف -->
+    <div class="calibration-bar">
+      <label for="thresholdSlider">حساسية الإضاءة: <span id="thresholdVal">85</span></label>
+      <input type="range" id="thresholdSlider" min="40" max="150" value="85" />
+    </div>
+
+    <!-- أزرار التحكم بالكاميرا -->
+    <div class="camera-controls">
+      <button id="btnToggleCamera" class="btn-primary">📷 تشغيل الكاميرا</button>
+      <button id="btnScanNow" class="btn-accent" disabled>🔍 التقط واحسب النقاط</button>
+    </div>
+  </section>
+
+  <!-- نتيجة الفحص والتسجيل باسم الفريق -->
+  <section class="result-panel">
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-title">عدد الحجارة</span>
+        <span class="stat-value" id="detectedTilesCount">0</span>
+      </div>
+      <div class="stat-box highlight-box">
+        <span class="stat-title">مجموع النقاط السوداء</span>
+        <div class="manual-adjust">
+          <button id="btnMinusPoint" class="btn-step">-</button>
+          <span class="stat-value" id="detectedPoints">0</span>
+          <button id="btnPlusPoint" class="btn-step">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="assign-buttons">
+      <button id="btnAddTeam1" class="btn-team btn-t1">➕ سجل لـ <span id="lblBtnTeam1">الفريق الأول</span></button>
+      <button id="btnAddTeam2" class="btn-team btn-t2">➕ سجل لـ <span id="lblBtnTeam2">الفريق الثاني</span></button>
+    </div>
+  </section>
+
+  <!-- سجل الجولات -->
+  <section class="history-section">
+    <div class="history-header">
+      <h3>📜 سجل الجولات</h3>
+      <button id="btnUndo" class="btn-small" disabled>تراجع عن آخر جولة</button>
+    </div>
+    <ul id="historyList" class="history-list">
+      <li class="empty-msg">لا توجد جولات مسجلة بعد</li>
+    </ul>
+  </section>
+
+  <!-- نافذة الفوز عند الوصول إلى 100 -->
+  <div id="winnerModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="trophy">🏆</div>
+      <h2 id="winnerTitle">مبروك الفوز!</h2>
+      <p id="winnerDetails">وصل إلى 100 نقطة</p>
+      <button id="btnNewGameAfterWin" class="btn-primary">بدء مباراة جديدة</button>
+    </div>
+  </div>
+
+  <canvas id="processCanvas" style="display:none;"></canvas>
+  <script src="cordova.js"></script>
+  <script src="js/vision.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
