@@ -4,15 +4,25 @@
     <description>تطبيق حساب نقاط الدومينو السوداء بالكاميرا وتسجيلها باسم الفريق حتى 100 نقطة</description>
     <author email="dev@domino100.local">Domino100 Dev</author>
     <content src="index.html" />
+    
+    <!-- هذا السطر يحدد إصدار أندرويد بدقة لتجنب مشاكل البناء -->
+    <engine name="android" spec="13.0.0" />
+
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
+    
     <platform name="android">
         <preference name="Orientation" value="portrait" />
-        <preference name="AndroidMinSdkVersion" value="24" />
-        <preference name="AndroidTargetSdkVersion" value="34" />
-        <config-file parent="/manifest" target="AndroidManifest.xml">
+        <!-- تم تصحيح أسماء الإعدادات هنا (حروف صغيرة) -->
+        <preference name="android-minSdkVersion" value="24" />
+        <preference name="android-targetSdkVersion" value="34" />
+        
+        <!-- استخدام edit-config لضمان إضافة الصلاحيات بشكل سليم -->
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/uses-permission">
             <uses-permission android:name="android.permission.CAMERA" />
+        </edit-config>
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/uses-feature">
             <uses-feature android:name="android.hardware.camera" android:required="false" />
-        </config-file>
+        </edit-config>
     </platform>
 </widget>
