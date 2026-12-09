@@ -23,14 +23,23 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install Android SDK packages
-        run: |
-          # استخدام sdkmanager المثبت مسبقاً لتثبيت الحزم المطلوبة
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
-
       - name: Install Cordova & Build APK
         run: |
+          # 1. تثبيت Cordova
           npm install -g cordova
+
+          # 2. إنشاء مشروع Cordova جديد باسم cordova-app
+          cordova create cordova-app com.domino.scanner100 "Domino Scanner"
+
+          # 3. نسخ ملفات تطبيقك من الجذر إلى مجلد www داخل المشروع الجديد
+          #    نفترض أن ملفاتك (index.html, app.js, style.css, vision.js) موجودة في الجذر
+          cp -r *.html *.js *.css cordova-app/www/ 2>/dev/null || true
+
+          # 4. نسخ ملف config.xml إلى جذر مشروع Cordova
+          cp config.xml cordova-app/ 2>/dev/null || true
+
+          # 5. الانتقال إلى مشروع Cordova وإضافة منصة أندرويد وبناء APK
+          cd cordova-app
           cordova platform add android@13.0.0
           cordova build android
 
@@ -38,4 +47,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Domino-Scanner-100-APK
-          path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          # المسار الصحيح لملف APK الناتج داخل مشروع cordova-app
+          path: cordova-app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
