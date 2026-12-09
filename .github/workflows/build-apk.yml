@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -21,12 +21,12 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install Cordova & Build APK
         run: |
           npm install -g cordova
-          cordova platform add android@13.0.0 || cordova platform add android
+          cordova platform add android@latest
           cordova build android
 
       - name: Upload APK Artifact
