@@ -26,7 +26,7 @@ jobs:
       - name: Install Cordova & Build APK
         run: |
           npm install -g cordova
-          cordova platform add android || true
+          cordova platform add android@13.0.0 || cordova platform add android
           cordova build android
 
       - name: Upload APK Artifact
