@@ -18,23 +18,18 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # هذه الخطوة ضرورية جداً لتهيئة بيئة الأندرويد
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK Licenses
-        run: yes | sdkmanager --licenses || true
-
       - name: Install Cordova & Build APK
         run: |
           npm install -g cordova
           cordova platform add android@13.0.0
-          cordova clean android
           cordova build android
 
       - name: Upload APK Artifact
